@@ -51,7 +51,7 @@ const ViewDetailHeadOfComplianceReconcileTransaction = () => {
   console.log("requesterName", viewDetailHeadOfComplianceEscalated);
   // get data from sessionStorage
   const userProfileData = JSON.parse(
-    sessionStorage.getItem("user_profile_data") || "{}"
+    sessionStorage.getItem("user_profile_data") || "{}",
   );
   const loggedInUserID = userProfileData?.userID;
 
@@ -66,12 +66,12 @@ const ViewDetailHeadOfComplianceReconcileTransaction = () => {
 
   console.log(
     isEscalatedHeadOfComplianceViewDetailData,
-    "isEscalatedHeadOfComplianceViewDetailData"
+    "isEscalatedHeadOfComplianceViewDetailData",
   );
 
   console.log(
     headOfComplianceApprovalEscalatedVerificationsData,
-    "headOfComplianceApprovalEscalatedVerificationsData"
+    "headOfComplianceApprovalEscalatedVerificationsData",
   );
 
   // This is the Status Which is I'm getting from the selectedViewDetail contextApi state
@@ -139,18 +139,18 @@ const ViewDetailHeadOfComplianceReconcileTransaction = () => {
   const statusData = getStatusStyle(
     String(
       isEscalatedHeadOfComplianceViewDetailData?.workFlowStatus
-        ?.workFlowStatusID
-    )
+        ?.workFlowStatusID,
+    ),
   );
 
   // Extarct and Instrument from viewDetailsModalData context Api
   const instrumentId = Number(
-    isEscalatedHeadOfComplianceViewDetailData?.details?.[0]?.instrumentID
+    isEscalatedHeadOfComplianceViewDetailData?.details?.[0]?.instrumentID,
   );
 
   // Match that selected instrument Id in viewDetailsModalData and match them with allinstrumentsData context State
   const selectedInstrument = allInstrumentsData?.find(
-    (item) => item.instrumentID === instrumentId
+    (item) => item.instrumentID === instrumentId,
   );
 
   //if status is Pending and ticketUpload is false then compliant and Non Compliant is disable
@@ -176,7 +176,7 @@ const ViewDetailHeadOfComplianceReconcileTransaction = () => {
   // (escalationClosedBy/escalationClosedByName set) or a "waiting"
   // step while it's still open.
   const escalations = Array.isArray(
-    isEscalatedHeadOfComplianceViewDetailData?.escalations
+    isEscalatedHeadOfComplianceViewDetailData?.escalations,
   )
     ? isEscalatedHeadOfComplianceViewDetailData.escalations
     : [];
@@ -189,8 +189,8 @@ const ViewDetailHeadOfComplianceReconcileTransaction = () => {
   // correctly instead of collapsing both into one generic "closed" step.
   const hierarchyByUserID = new Map(
     (isEscalatedHeadOfComplianceViewDetailData?.hierarchyDetails || []).map(
-      (person) => [person.userID, person]
-    )
+      (person) => [person.userID, person],
+    ),
   );
 
   // Fallback only (hierarchyDetails missing, i.e. before the BE's
@@ -205,7 +205,7 @@ const ViewDetailHeadOfComplianceReconcileTransaction = () => {
           ? "Escalated on You"
           : `Escalated on ${esc?.escalatedFrom}`,
       desc: formatApiDateTime(
-        `${esc?.escalatedOnDate} ${esc?.escalatedOnTime}`
+        `${esc?.escalatedOnDate} ${esc?.escalatedOnTime}`,
       ),
     };
 
@@ -217,7 +217,7 @@ const ViewDetailHeadOfComplianceReconcileTransaction = () => {
     ).split("T");
 
     const closerBundleStatusID = hierarchyByUserID.get(
-      esc?.escalationClosedBy
+      esc?.escalationClosedBy,
     )?.bundleStatusID;
     const isNonCompliant = closerBundleStatusID === 3;
 
@@ -233,7 +233,7 @@ const ViewDetailHeadOfComplianceReconcileTransaction = () => {
               : esc?.escalationClosedByName,
           desc: convertUTCToCurrentTimeZone(
             closedDatePart?.replace(/-/g, ""),
-            closedTimePart?.replace(/:/g, "")
+            closedTimePart?.replace(/:/g, ""),
           ),
         }
       : {
@@ -255,7 +255,7 @@ const ViewDetailHeadOfComplianceReconcileTransaction = () => {
   // "Waiting for Your Action" (still open) or its Compliant/Non-Compliant
   // resolution.
   const hierarchyDetails = Array.isArray(
-    isEscalatedHeadOfComplianceViewDetailData?.hierarchyDetails
+    isEscalatedHeadOfComplianceViewDetailData?.hierarchyDetails,
   )
     ? isEscalatedHeadOfComplianceViewDetailData.hierarchyDetails
     : [];
@@ -264,7 +264,7 @@ const ViewDetailHeadOfComplianceReconcileTransaction = () => {
     escalations.find(
       (esc) =>
         esc?.escalatedOnDate === person?.escalatedOnDate &&
-        esc?.escalatedOnTime === person?.escalatedOnTime
+        esc?.escalatedOnTime === person?.escalatedOnTime,
     );
 
   const hierarchySteps = hierarchyDetails.flatMap((person, index) => {
@@ -342,19 +342,20 @@ const ViewDetailHeadOfComplianceReconcileTransaction = () => {
   // prefer the backend's ready-made hierarchySteps[] (final titles, "Marked
   // Compliant by ..."); otherwise the hierarchyDetails-built steps above,
   // then the escalations-only ones.
-  const backendSteps = isEscalatedHeadOfComplianceViewDetailData?.hierarchySteps;
+  const backendSteps =
+    isEscalatedHeadOfComplianceViewDetailData?.hierarchySteps;
   const escalationSteps = backendSteps?.length
     ? mapHierarchySteps(backendSteps).map((step) => ({
         ...step,
         desc: step.dateTime,
       }))
     : hierarchySteps.length
-    ? hierarchySteps
-    : legacyEscalationSteps;
+      ? hierarchySteps
+      : legacyEscalationSteps;
 
   const complianceOfficer =
     isEscalatedHeadOfComplianceViewDetailData?.hierarchyDetails?.find(
-      (item) => item.roleID === 4
+      (item) => item.roleID === 4,
     );
 
   const onClickFromCompliantNoteModalFromHeadOfCompliance = () => {
@@ -513,7 +514,7 @@ const ViewDetailHeadOfComplianceReconcileTransaction = () => {
                       <label className={styles.viewDetailSubLabels}>
                         {dashBetweenApprovalAssets(
                           isEscalatedHeadOfComplianceViewDetailData
-                            ?.tradedWorkFlowRequests?.[0]?.tradeApprovalID
+                            ?.tradedWorkFlowRequests?.[0]?.tradeApprovalID,
                         )}
                       </label>
                     </div>
@@ -530,7 +531,7 @@ const ViewDetailHeadOfComplianceReconcileTransaction = () => {
                       <label className={styles.viewDetailSubLabels}>
                         {dashBetweenApprovalAssets(
                           isEscalatedHeadOfComplianceViewDetailData
-                            ?.details?.[0]?.tradeApprovalID
+                            ?.details?.[0]?.tradeApprovalID,
                         )}
                       </label>
                     </div>
@@ -567,7 +568,7 @@ const ViewDetailHeadOfComplianceReconcileTransaction = () => {
                       <label className={styles.viewDetailSubLabels}>
                         {formatNumberWithCommas(
                           isEscalatedHeadOfComplianceViewDetailData
-                            ?.tradedWorkFlowRequests?.[0]?.quantity
+                            ?.tradedWorkFlowRequests?.[0]?.quantity,
                         )}
                       </label>
                     </div>
@@ -580,7 +581,7 @@ const ViewDetailHeadOfComplianceReconcileTransaction = () => {
                       <label className={styles.viewDetailSubLabels}>
                         {formatNumberWithCommas(
                           isEscalatedHeadOfComplianceViewDetailData
-                            ?.details?.[0]?.quantity
+                            ?.details?.[0]?.quantity,
                         )}
                       </label>
                     </div>
@@ -597,7 +598,7 @@ const ViewDetailHeadOfComplianceReconcileTransaction = () => {
                         {isEscalatedHeadOfComplianceViewDetailData?.transactionDate &&
                         isEscalatedHeadOfComplianceViewDetailData?.transactionTime
                           ? formatApiDateTime(
-                              `${isEscalatedHeadOfComplianceViewDetailData.transactionDate} ${isEscalatedHeadOfComplianceViewDetailData.transactionTime}`
+                              `${isEscalatedHeadOfComplianceViewDetailData.transactionDate} ${isEscalatedHeadOfComplianceViewDetailData.transactionTime}`,
                             )
                           : "—"}
                       </label>
@@ -697,7 +698,7 @@ const ViewDetailHeadOfComplianceReconcileTransaction = () => {
                                     {step.title}
                                   </div>
                                   {step.desc && (
-                                    <div className={styles.customdesc}>
+                                    <div className={styles.customtitle}>
                                       {step.desc}
                                     </div>
                                   )}
